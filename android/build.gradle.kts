@@ -5,18 +5,8 @@ allprojects {
     }
 }
 
-// 允许接入方修改引用的Android原生SDK版本
-// Allow the access party to modify the version of the Android native SDK it references
-
-// 如果配置文件是Groovy，就用下面的语法
-// If the configuration file is Groovy, use the following syntax
-//ext {
-//    sudGipArtifact = 'tech.sud.gip:SudGIP:1.6.6.1277'
-//}
-
-// 如果配置文件是kts，就用下面的语法
-// If the configuration file is kts, use the following syntax
-//extra["sudGipArtifact"] = "tech.sud.gip:SudGIP:1.6.6.1277"
+// Demo 与插件默认均使用普通版 SDK。
+extra["sudGiArtifact"] = "global.sud.gi:SUDGI:3.0.0"
 
 val newBuildDir: Directory =
     rootProject.layout.buildDirectory

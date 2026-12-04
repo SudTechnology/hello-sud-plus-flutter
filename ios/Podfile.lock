@@ -1,33 +1,42 @@
 PODS:
   - Flutter (1.0.0)
   - MJExtension (3.4.2)
-  - sud_gip_plugin (0.0.2):
+  - sud_gi_plugin (1.0.0):
     - Flutter
     - MJExtension (~> 3.4.1)
-    - SudGIP-pro (~> 1.6.5)
-  - SudGIP-pro (1.6.5)
+    - SUDGI (= 3.0.0)
+  - SUDCoreKit (3.0.0)
+  - SUDGI (3.0.0):
+    - SUDCoreKit (~> 3.0.0)
+    - SUDReport (~> 3.0.0)
+  - SUDReport (3.0.0):
+    - SUDCoreKit (~> 3.0.0)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
-  - sud_gip_plugin (from `.symlinks/plugins/sud_gip_plugin/ios`)
+  - sud_gi_plugin (from `.symlinks/plugins/sud_gi_plugin/ios`)
 
 SPEC REPOS:
   trunk:
     - MJExtension
-    - SudGIP-pro
+    - SUDCoreKit
+    - SUDGI
+    - SUDReport
 
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
-  sud_gip_plugin:
-    :path: ".symlinks/plugins/sud_gip_plugin/ios"
+  sud_gi_plugin:
+    :path: ".symlinks/plugins/sud_gi_plugin/ios"
 
 SPEC CHECKSUMS:
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
   MJExtension: e97d164cb411aa9795cf576093a1fa208b4a8dd8
-  sud_gip_plugin: ab328e66fd85cc2353b05538af58fa896ad7d96b
-  SudGIP-pro: 3974e18bbb1bb8a87bbee0c38a8a087d80e6d999
+  sud_gi_plugin: 3dee1d99e1bbe89680d2946951fc8eca5cec168a
+  SUDCoreKit: 99915b617241e33592e4754acdbd2f51d2677c0d
+  SUDGI: 95823828aa34d47629de1b8bf46f3f9f9607cdbc
+  SUDReport: a26ecdc7976db6a3a336186df4e46aa57f8ece0f
 
-PODFILE CHECKSUM: 442e3453ba0dd6d885578e468909d9eb7690ac8a
+PODFILE CHECKSUM: e25092630dc1e6af17b797b64e29527f2fca377c
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.17.0

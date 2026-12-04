@@ -1,30 +1,37 @@
+[中文](README.md)
 
 # hello_sud_flutter
 
-This demo demonstrates how to integrate the **SudGIP SDK**.
+Demonstrates SUDGI 3.0.0 integration through `sud_gi_plugin` on Android and iOS.
 
-## sud_gip_plugin
+- Android 8.0 / API 26 or later; this demo uses the standard SUDGI 3.0.0 SDK.
+- iOS 15.0 or later; uses SUDGI 3.0.0.
 
-Plugin link: [https://pub.dev/packages/sud_gip_plugin](https://pub.dev/packages/sud_gip_plugin)
+## Run locally
 
-The plugin encapsulates the interaction between the Flutter layer and the native layer.
-On the native side, it uses the **game native SDK** to load games.
+The demo uses [sud_gi_plugin 1.0.0 published on pub.dev](https://pub.dev/packages/sud_gi_plugin/versions/1.0.0), pinned in `pubspec.yaml`:
 
-Currently supported platforms:
+```yaml
+dependencies:
+  sud_gi_plugin: 1.0.0
+```
 
-* **Android**
-* **iOS**
+```sh
+flutter pub get
+flutter run -d <simulator-id>
+```
 
-Platform requirements:
+## Integration and migration
 
-* Android minimum SDK version: **22 (Android 5.1)**
-* iOS minimum supported version: **11**
+See [game_page.dart](lib/game_page.dart) for platform-view creation, initialization, login-code retrieval, game loading, callbacks and cleanup.
 
-### Plugin Usage
+Rename the package and public types: `SudGipPlugin` → `SUDGIPlugin`, `SudGipCfgPlugin` → `SUDGICfgPlugin`, and `SudGIPFSMGameDelegate` → `SUDGIFSMGameDelegate`. Keep existing calls to `initSDK`, `initSDKWithEnv` and game operations.
 
-Please refer to the demo code in:
-`lib/game_page.dart`
+The demo uses `getSUDGIPlatformView2` to combine native game views and Flutter controls through Hybrid Composition on Android. Application identifiers, game choices and environment defaults are preserved. Replace demo credentials and the login service when integrating your own app.
 
-### Modify the Native SDK Version
-For Android, please refer to: `android/build.gradle.kts`<p>
-For iOS, please refer to: `ios/Podfile`
+## Native SDK configuration
+
+- Android: `sudGiArtifact` in `android/build.gradle.kts`; defaults to `global.sud.gi:SUDGI:3.0.0` in this demo.
+- iOS: optional `SUD_GI_IOS_SDK_NAME` and `SUD_GI_IOS_SDK_VERSION` in `ios/Podfile`; default to `SUDGI` / `3.0.0`.
+
+[Client documentation](https://docs.sud.tech/en-US/app/Client3/)
